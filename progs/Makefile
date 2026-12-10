@@ -54,7 +54,7 @@ TOP_MFLAGS	= DESTDIR="$(DESTDIR)" RPATH_LIST="$(RPATH_LIST)"
 x		= 
 o		= .o
 
-MODEL		= ../objects
+MODEL		= ../obj_s
 top_srcdir	= ..
 srcdir		= .
 prefix		= /usr
@@ -89,13 +89,13 @@ LN_S		= ln -s -f
 CTAGS		= 
 ETAGS		= 
 
-CC		= armv7a-linux-androideabi29-clang
-CPP		= armv7a-linux-androideabi29-clang -E
-CFLAGS		= -Oz -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -fno-ident -Qunused-arguments -Wno-error=implicit-function-declaration 
+CC		= /home/pp/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi29-clang
+CPP		= /home/pp/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi29-clang -E
+CFLAGS		= -O2 -Qunused-arguments -Wno-error=implicit-function-declaration 
 
 INCDIR		= $(top_srcdir)/include
 NCUDIR		= $(top_srcdir)/ncurses
-CPPFLAGS	= -DHAVE_CONFIG_H -DACTUAL_TIC="\"$(actual_tic)\"" -I../progs -I../ncurses -I$(top_srcdir)/ncurses -I. -I../include -D_XOPEN_SOURCE=700 -D_GNU_SOURCE -D_POSIX_C_SOURCE=199506L -D_FILE_OFFSET_BITS=64 -DNDEBUG
+CPPFLAGS	= -DHAVE_CONFIG_H -DACTUAL_TIC="\"$(actual_tic)\"" -I../progs -I../ncurses -I$(top_srcdir)/ncurses -I. -I../include -D_FILE_OFFSET_BITS=64 -DNDEBUG
 
 CCFLAGS		= $(CPPFLAGS) $(CFLAGS)
 
@@ -105,15 +105,15 @@ CFLAGS_DEBUG	= $(CCFLAGS) -DNCURSES_STATIC -g -DTRACE
 CFLAGS_PROFILE	= $(CCFLAGS) -DNCURSES_STATIC -pg
 CFLAGS_SHARED	= $(CCFLAGS) -fPIC
 
-CFLAGS_DEFAULT	= $(CFLAGS_NORMAL)
+CFLAGS_DEFAULT	= $(CFLAGS_SHARED)
 
 REL_VERSION	= 6.6
 ABI_VERSION	= 6
-LOCAL_LIBDIR	= /home/cv/Downloads/nnn/ncurses-6.6/lib
+LOCAL_LIBDIR	= /home/pp/Downloads/ncurses-6.6-for-Bionic-libc/lib
 
 LD		= ld
 LINK		=  $(LIBTOOL_LINK)
-LDFLAGS		=  -static -Wl,-s -Wl,--gc-sections -Wl,--build-id=none -Wl,--no-eh-frame-hdr -Wl,--as-needed
+LDFLAGS		=  
 RPATH_LIST	= ${libdir}
 
 LDFLAGS_LIBTOOL	= $(LDFLAGS) $(CFLAGS_LIBTOOL)
@@ -122,13 +122,13 @@ LDFLAGS_DEBUG	= $(LDFLAGS) $(CFLAGS_DEBUG)
 LDFLAGS_PROFILE	= $(LDFLAGS) $(CFLAGS_PROFILE)
 LDFLAGS_SHARED	= $(LDFLAGS) $(CFLAGS_SHARED) 
 
-LDFLAGS_DEFAULT	= $(LDFLAGS_NORMAL)
+LDFLAGS_DEFAULT	= $(LDFLAGS_SHARED)
 
 LIBS_TIC	= -L../lib  -lncursesw -lncursesw   
-LDFLAGS_TIC	= -L../lib $(LDFLAGS_NORMAL) $(LIBS_TIC)
+LDFLAGS_TIC	= -L../lib $(LDFLAGS_SHARED) $(LIBS_TIC)
 
 LIBS_TINFO	=  -lncursesw   
-LDFLAGS_TINFO	= -L../lib $(LDFLAGS_NORMAL) $(LIBS_TINFO)
+LDFLAGS_TINFO	= -L../lib $(LDFLAGS_SHARED) $(LIBS_TINFO)
 
 LINT		= 
 LINT_OPTS	= 
@@ -140,11 +140,11 @@ AUTO_SRC = \
 
 # tic relies on direct access to the terminfo database
 GET_PROGS = infocmp$x clear$x tabs$x tput$x tset$x toe$x
-PUT_PROGS = # tic$x
+PUT_PROGS =  tic$x
 PROGS = $(PUT_PROGS) $(GET_PROGS)
 
 # Default library, for linking applications
-DEPS_CURSES = ../lib/libncursesw.a
+DEPS_CURSES = ../lib/libncursesw.so
 
 HEADER_DEPS	= \
 	$(INCDIR)/nc_access.h \
@@ -232,14 +232,14 @@ transform.h :
 	echo "#endif /* __TRANSFORM_H */"				>>$@
 
 install.progs: $(AUTO_SRC) $(PROGS) $(BINDIR)
-#	$(LIBTOOL_INSTALL) $(INSTALL_PROG) tic$x     $(BINDIR)/$(actual_tic)
-#	$(LIBTOOL_INSTALL) $(INSTALL_PROG) toe$x     $(BINDIR)/$(actual_toe)
-#	@echo "linking $(actual_infotocap) to $(actual_tic)"
-#	-@rm -f $(BINDIR)/$(actual_infotocap)
-#	( cd $(BINDIR) && $(LN_S) $(actual_tic) $(actual_infotocap) )
-#	@echo "linking $(actual_captoinfo) to $(actual_tic)"
-#	-@rm -f $(BINDIR)/$(actual_captoinfo)
-#	( cd $(BINDIR) && $(LN_S) $(actual_tic) $(actual_captoinfo) )
+	$(LIBTOOL_INSTALL) $(INSTALL_PROG) tic$x     $(BINDIR)/$(actual_tic)
+	$(LIBTOOL_INSTALL) $(INSTALL_PROG) toe$x     $(BINDIR)/$(actual_toe)
+	@echo "linking $(actual_infotocap) to $(actual_tic)"
+	-@rm -f $(BINDIR)/$(actual_infotocap)
+	( cd $(BINDIR) && $(LN_S) $(actual_tic) $(actual_infotocap) )
+	@echo "linking $(actual_captoinfo) to $(actual_tic)"
+	-@rm -f $(BINDIR)/$(actual_captoinfo)
+	( cd $(BINDIR) && $(LN_S) $(actual_tic) $(actual_captoinfo) )
 	$(LIBTOOL_INSTALL) $(INSTALL_PROG) infocmp$x $(BINDIR)/$(actual_infocmp)
 	$(LIBTOOL_INSTALL) $(INSTALL_PROG) clear$x   $(BINDIR)/$(actual_clear)
 	$(LIBTOOL_INSTALL) $(INSTALL_PROG) tabs$x    $(BINDIR)/$(actual_tabs)
@@ -250,10 +250,10 @@ install.progs: $(AUTO_SRC) $(PROGS) $(BINDIR)
 	( cd $(BINDIR) && $(LN_S) $(actual_tset) $(actual_reset) )
 
 uninstall.progs:
-#	-@$(LIBTOOL_CLEAN) rm -f $(BINDIR)/$(actual_tic)
-#	-@$(LIBTOOL_CLEAN) rm -f $(BINDIR)/$(actual_toe)
-#	-@rm -f $(BINDIR)/$(actual_captoinfo)
-#	-@rm -f $(BINDIR)/$(actual_infotocap)
+	-@$(LIBTOOL_CLEAN) rm -f $(BINDIR)/$(actual_tic)
+	-@$(LIBTOOL_CLEAN) rm -f $(BINDIR)/$(actual_toe)
+	-@rm -f $(BINDIR)/$(actual_captoinfo)
+	-@rm -f $(BINDIR)/$(actual_infotocap)
 	-@$(LIBTOOL_CLEAN) rm -f $(BINDIR)/$(actual_infocmp)
 	-@$(LIBTOOL_CLEAN) rm -f $(BINDIR)/$(actual_clear)
 	-@$(LIBTOOL_CLEAN) rm -f $(BINDIR)/$(actual_tabs)
@@ -363,8 +363,8 @@ $(DEPS_CURSES) :
 	( cd ../ncurses && $(MAKE) $(TOP_MFLAGS) )
 
 lint:
-#	$(LINT) $(LINT_OPTS) $(CPPFLAGS) $(srcdir)/tic.c     $(srcdir)/dump_entry.c $(LINT_LIBS)
-#	$(LINT) $(LINT_OPTS) $(CPPFLAGS) $(srcdir)/toe.c                    $(LINT_LIBS)
+	$(LINT) $(LINT_OPTS) $(CPPFLAGS) $(srcdir)/tic.c     $(srcdir)/dump_entry.c $(LINT_LIBS)
+	$(LINT) $(LINT_OPTS) $(CPPFLAGS) $(srcdir)/toe.c                    $(LINT_LIBS)
 	$(LINT) $(LINT_OPTS) $(CPPFLAGS) $(srcdir)/clear.c                          $(LINT_LIBS)
 	$(LINT) $(LINT_OPTS) $(CPPFLAGS) $(srcdir)/infocmp.c $(srcdir)/dump_entry.c $(LINT_LIBS)
 	$(LINT) $(LINT_OPTS) $(CPPFLAGS) $(srcdir)/tabs.c                           $(LINT_LIBS)
@@ -426,6 +426,149 @@ lintlib :
 # generated by mk-1st.awk (subset=ticlib+termlib+ext_tinfo+base+widechar+ext_funcs)
 #  name:            w
 #  traces:          DEBUG
+#  MODEL:           SHARED
+#  CXX_MODEL:       SHARED
+#  LIB_SUFFIX:      w
+#  ABI_SUFFIX:      w
+#  model:           obj_s
+#  prefix:          lib
+#  suffix:          .so
+#  subset:          ticlib+termlib+ext_tinfo+base+widechar+ext_funcs
+#  driver:          no
+#  ShlibVer:        rel
+#  ShlibVerInfix:   no
+#  SymLink:         ln -s -f
+#  TermlibRoot:     ncursesw
+#  TermlibSuffix:   .so
+#  ReLink:          yes
+#  ReRanlib:        yes
+#  DoLinks:         yes
+#  rmSoLocs:        no
+#  ldconfig:        :
+#  make_phony:      yes
+#  overwrite:       yes
+#  depend:          ../include/ncurses_cfg.h ./progs.priv.h
+#  host:            arm-unknown-linux-androideabi
+#  libtool_version: -version-number
+
+SHARED_OBJS = \
+	../obj_s/clear$o \
+	../obj_s/tic$o \
+	../obj_s/toe$o \
+	../obj_s/clear_cmd$o \
+	../obj_s/dump_entry$o \
+	../obj_s/infocmp$o \
+	../obj_s/reset_cmd$o \
+	../obj_s/tabs$o \
+	../obj_s/tparm_type$o \
+	../obj_s/tput$o \
+	../obj_s/tset$o \
+	../obj_s/transform$o \
+	../obj_s/tty_settings$o
+
+$(SHARED_OBJS) : ../include/ncurses_cfg.h ./progs.priv.h
+
+mostlyclean::
+	-rm -f $(SHARED_OBJS)
+
+clean ::
+	-rm -f $(SHARED_OBJS)
+
+# generated by mk-2nd.awk
+#   model:      obj_s
+#   MODEL:      SHARED
+#   echo:       yes
+#   subset:     ticlib+termlib+ext_tinfo+base+widechar+ext_funcs
+#   crenames:   yes
+#   cxxrenames: 
+#   traces:     DEBUG
+#   srcdir:     .
+
+../obj_s/clear$o :	$(srcdir)/clear.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/clear_cmd.h \
+			$(srcdir)/tty_settings.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/clear.c -o ../obj_s/clear$o
+
+../obj_s/tic$o :	$(srcdir)/tic.c \
+			$(HEADER_DEPS) \
+			$(INCDIR)/hashed_db.h \
+			$(srcdir)/dump_entry.h \
+			$(srcdir)/tparm_type.h \
+			../include/parametrized.h \
+			transform.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/tic.c -o ../obj_s/tic$o
+
+../obj_s/toe$o :	$(srcdir)/toe.c \
+			$(HEADER_DEPS) \
+			$(INCDIR)/hashed_db.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/toe.c -o ../obj_s/toe$o
+
+../obj_s/clear_cmd$o :	$(srcdir)/clear_cmd.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/clear_cmd.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/clear_cmd.c -o ../obj_s/clear_cmd$o
+
+../obj_s/dump_entry$o :	$(srcdir)/dump_entry.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/dump_entry.h \
+			../include/capdefaults.c \
+			../include/parametrized.h \
+			termsort.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/dump_entry.c -o ../obj_s/dump_entry$o
+
+../obj_s/infocmp$o :	$(srcdir)/infocmp.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/dump_entry.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/infocmp.c -o ../obj_s/infocmp$o
+
+../obj_s/reset_cmd$o :	$(srcdir)/reset_cmd.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/reset_cmd.h \
+			$(srcdir)/tty_settings.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/reset_cmd.c -o ../obj_s/reset_cmd$o
+
+../obj_s/tabs$o :	$(srcdir)/tabs.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/tty_settings.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/tabs.c -o ../obj_s/tabs$o
+
+../obj_s/tparm_type$o :	$(srcdir)/tparm_type.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/tparm_type.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/tparm_type.c -o ../obj_s/tparm_type$o
+
+../obj_s/tput$o :	$(srcdir)/tput.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/clear_cmd.h \
+			$(srcdir)/reset_cmd.h \
+			$(srcdir)/tparm_type.h \
+			$(srcdir)/tty_settings.h \
+			transform.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/tput.c -o ../obj_s/tput$o
+
+../obj_s/tset$o :	$(srcdir)/tset.c \
+			$(HEADER_DEPS) \
+			../include/termcap.h \
+			$(srcdir)/reset_cmd.h \
+			$(srcdir)/tty_settings.h \
+			transform.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/tset.c -o ../obj_s/tset$o
+
+../obj_s/transform$o :	$(srcdir)/transform.c \
+			$(HEADER_DEPS) \
+			transform.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/transform.c -o ../obj_s/transform$o
+
+../obj_s/tty_settings$o :	$(srcdir)/tty_settings.c \
+			$(HEADER_DEPS) \
+			$(srcdir)/tty_settings.h
+	$(LIBTOOL_COMPILE) $(CC) $(CFLAGS_SHARED) -c ../progs/tty_settings.c -o ../obj_s/tty_settings$o
+
+
+# generated by mk-1st.awk (subset=ticlib+termlib+ext_tinfo+base+widechar+ext_funcs)
+#  name:            w
+#  traces:          DEBUG
 #  MODEL:           NORMAL
 #  CXX_MODEL:       NORMAL
 #  LIB_SUFFIX:      w
@@ -439,16 +582,16 @@ lintlib :
 #  ShlibVerInfix:   no
 #  SymLink:         ln -s -f
 #  TermlibRoot:     ncursesw
-#  TermlibSuffix:   .a
-#  ReLink:          no
-#  ReRanlib:        no
+#  TermlibSuffix:   .so
+#  ReLink:          yes
+#  ReRanlib:        yes
 #  DoLinks:         yes
 #  rmSoLocs:        no
 #  ldconfig:        :
 #  make_phony:      yes
 #  overwrite:       yes
 #  depend:          ../include/ncurses_cfg.h ./progs.priv.h
-#  host:            armv7a-unknown-linux-androideabi29
+#  host:            arm-unknown-linux-androideabi
 #  libtool_version: -version-number
 
 NORMAL_OBJS = \
@@ -582,16 +725,16 @@ clean ::
 #  ShlibVerInfix:   no
 #  SymLink:         ln -s -f
 #  TermlibRoot:     ncursesw
-#  TermlibSuffix:   .a
-#  ReLink:          no
-#  ReRanlib:        no
+#  TermlibSuffix:   .so
+#  ReLink:          yes
+#  ReRanlib:        yes
 #  DoLinks:         yes
 #  rmSoLocs:        no
 #  ldconfig:        :
 #  make_phony:      yes
 #  overwrite:       yes
 #  depend:          ../include/ncurses_cfg.h ./progs.priv.h
-#  host:            armv7a-unknown-linux-androideabi29
+#  host:            arm-unknown-linux-androideabi
 #  libtool_version: -version-number
 
 DEBUG_OBJS = \

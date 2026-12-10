@@ -1,1 +1,32 @@
 /lib
+# Configure
+config.log
+config.status
+config.cache
+config.guess~
+config.sub~
+Makefile
+*/Makefile
+*/**/Makefile
+
+# Build artifacts
+*.o
+*.lo
+*.la
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+
+# Generated libraries and programs
+.libs/
+.deps/
+*.pc
+
+# Installation staging directory
+android-install/
+
+# Generated terminfo database
+terminfo/

@@ -43,18 +43,18 @@ echo "** Building terminfo database, please wait..."
 #	make install.data
 
 # Symbols which are not overridden by misc/Makefile:
-: "${prefix:=/tmp/tic-host}"
+: "${prefix:=/usr}"
 : "${exec_prefix:=${prefix}}"
 : "${top_srcdir:=..}"
 : "${srcdir:=.}"
 : "${datarootdir:=${prefix}/share}"
 : "${datadir:=${datarootdir}}"
-: "${cross_compiling:=no}"
+: "${cross_compiling:=yes}"
 : "${suffix:=}"
 
 : "${ext_funcs:=1}"
-: "${tic_path:=tic}"
-: "${ticdir:=/tmp/tic-host/share/terminfo}"
+: "${tic_path:=/usr/bin/tic}"
+: "${ticdir:=/usr/share/terminfo}"
 : "${tic_source:=${top_srcdir}/misc/terminfo.src}"
 
 # Symbols which $DESTDIR and/or install-prefix may affect:
@@ -85,7 +85,7 @@ then
 			;;
 		esac
 		export PATH
-		if test normal = shared
+		if test shared = shared
 		then
 			SHLIB="sh $srcdir/shlib"
 			tic_path="$SHLIB tic"
@@ -110,7 +110,7 @@ SHLIB_PATH=$PATH
 export SHLIB_PATH
 
 # Set a variable to simplify environment update in the shlib script.
-SHLIB_HOST=linux-gnu
+SHLIB_HOST=linux-androideabi
 export SHLIB_HOST
 
 # Don't use user's TERMINFO or TERMINFO_DIRS variables.  The explicit "-o"

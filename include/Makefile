@@ -59,9 +59,9 @@ INSTALL_DATA	= ${INSTALL} -m 644
 AWK		= mawk
 LN_S		= ln -s -f
 
-CC		= armv7a-linux-androideabi29-clang
-CFLAGS		= -Oz -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -fno-ident -Qunused-arguments -Wno-error=implicit-function-declaration 
-CPPFLAGS	= -DHAVE_CONFIG_H -I. -I. -I../include -D_XOPEN_SOURCE=700 -D_GNU_SOURCE -D_POSIX_C_SOURCE=199506L -D_FILE_OFFSET_BITS=64 -DNDEBUG
+CC		= /home/pp/Android/Sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi29-clang
+CFLAGS		= -O2 -Qunused-arguments -Wno-error=implicit-function-declaration 
+CPPFLAGS	= -DHAVE_CONFIG_H -I. -I. -I../include -D_FILE_OFFSET_BITS=64 -DNDEBUG
 
 CTAGS		= 
 ETAGS		= 

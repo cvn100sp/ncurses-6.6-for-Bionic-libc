@@ -104,7 +104,7 @@ clean:	mostlyclean
 	rm -f terminfo.5
 
 ../edit_man.sed : make_sed.sh
-	$(SHELL) $(srcdir)/make_sed.sh /home/cv/Downloads/nnn/ncurses-6.6/man/man_db.renames >../edit_man.sed
+	$(SHELL) $(srcdir)/make_sed.sh /home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man/man_db.renames >../edit_man.sed
 
 distclean realclean: clean
 	-rm -f Makefile *-config.1 ../edit_man.* ../man_alias.* man_db.renames MKterminfo.tmp

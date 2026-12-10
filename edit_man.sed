@@ -1,4 +1,4 @@
-# This script was generated from '/home/cv/Downloads/nnn/ncurses-6.6/man/man_db.renames' by man/make_sed.sh.
+# This script was generated from '/home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man/man_db.renames' by man/make_sed.sh.
 # Do the TH lines
 s/TH \<captoinfo 1M /TH captoinfo 1 /
 s/TH \<clear 1 /TH clear 1 /

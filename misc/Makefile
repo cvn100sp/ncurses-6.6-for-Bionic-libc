@@ -63,7 +63,7 @@ includesubdir	=
 INCLUDEDIR	= $(DESTDIR)$(includedir)$(includesubdir)
 
 tabsetdir	= $(datadir)/tabset
-ticdir		= ${datarootdir}/terminfo
+ticdir		= /usr/share/terminfo
 ticfile		= $(ticdir).db
 source		= ${top_srcdir}/misc/terminfo.src
 
@@ -72,16 +72,16 @@ INSTALL_PROGRAM	= ${INSTALL}
 INSTALL_SCRIPT	= ${INSTALL}
 INSTALL_DATA	= ${INSTALL} -m 644
 
-PKG_CONFIG_LIBDIR = 
+PKG_CONFIG_LIBDIR = /usr/lib/x86_64-linux-gnu/pkgconfig
 
 BINDIR		= $(DESTDIR)$(bindir)
 DATADIR		= $(DESTDIR)$(datadir)
 
-#INSTALL_PREFIX	= $(DESTDIR)$(prefix)
-#LIBDIR		= $(DESTDIR)$(libdir)
-#TICDIR		= $(DESTDIR)$(ticdir)
-#TICFILE		= $(DESTDIR)$(ticfile)
-#TABSETDIR	= $(DESTDIR)$(tabsetdir)
+INSTALL_PREFIX	= $(DESTDIR)$(prefix)
+LIBDIR		= $(DESTDIR)$(libdir)
+TICDIR		= $(DESTDIR)$(ticdir)
+TICFILE		= $(DESTDIR)$(ticfile)
+TABSETDIR	= $(DESTDIR)$(tabsetdir)
 
 #INSTALL_CONFIG	= $(DESTDIR)$(PKG_CONFIG_LIBDIR)
 
@@ -110,26 +110,26 @@ sources ::
 check ::
 	@echo "no unit-test implemented"
 
-#all \
-#sources :: terminfo.tmp
+all \
+sources :: terminfo.tmp
 
-#install :: install.data
+install :: install.data
 
-#install.data ::	terminfo.tmp \
-#		$(LIBDIR) \
-#		$(DATADIR) \
-#		$(TABSETDIR)
-#	INSTALL_PREFIX=${INSTALL_PREFIX} \
-#	TICDIR=${TICDIR} \
-#	BINDIR=${BINDIR} \
-#	tic_source=terminfo.tmp \
-#	$(SHELL) ./run_tic.sh
-#	@( cd $(srcdir)/tabset && \
-#		$(SHELL) -c 'for i in * ; do \
-#			if test -f $$i ; then \
-#			echo installing $$i; \
-#			$(INSTALL_DATA) $$i $(TABSETDIR)/$$i; \
-#			fi; done' )
+install.data ::	terminfo.tmp \
+		$(LIBDIR) \
+		$(DATADIR) \
+		$(TABSETDIR)
+	INSTALL_PREFIX=${INSTALL_PREFIX} \
+	TICDIR=${TICDIR} \
+	BINDIR=${BINDIR} \
+	tic_source=terminfo.tmp \
+	$(SHELL) ./run_tic.sh
+	@( cd $(srcdir)/tabset && \
+		$(SHELL) -c 'for i in * ; do \
+			if test -f $$i ; then \
+			echo installing $$i; \
+			$(INSTALL_DATA) $$i $(TABSETDIR)/$$i; \
+			fi; done' )
 install.data ::
 	@echo "finished $@"
 
@@ -188,16 +188,16 @@ $(BINDIR) \
 $(DATADIR) :
 	mkdir -p $@
 
-#$(LIBDIR) \
-#$(TABSETDIR) :
-#	mkdir -p $@
+$(LIBDIR) \
+$(TABSETDIR) :
+	mkdir -p $@
 
 uninstall : uninstall.data uninstall.libs
 
 uninstall.data :
-#	-$(SHELL) -c 'if test -d $(TABSETDIR) ; then rm -rf $(TABSETDIR); fi'
-#	-$(SHELL) -c 'if test -d $(TICDIR) ; then rm -rf $(TICDIR); fi'
-#	-$(SHELL) -c 'if test -f $(TICFILE) ; then rm -f $(TICFILE); fi'
+	-$(SHELL) -c 'if test -d $(TABSETDIR) ; then rm -rf $(TABSETDIR); fi'
+	-$(SHELL) -c 'if test -d $(TICDIR) ; then rm -rf $(TICDIR); fi'
+	-$(SHELL) -c 'if test -f $(TICFILE) ; then rm -f $(TICFILE); fi'
 
 uninstall.libs :
 	-rm -f $(BINDIR)/$(NCURSES_CONFIG)
@@ -216,8 +216,8 @@ tags :
 #TAGS :
 
 mostlyclean :
-#	-rm -f terminfo.tmp
-#	-rm -f run_tic.sed
+	-rm -f terminfo.tmp
+	-rm -f run_tic.sed
 #	-rm -f pc-files $(PC_FILES)
 	-rm -f core tags TAGS *~ *.bak *.ln *.atac trace
 

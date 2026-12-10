@@ -53,7 +53,7 @@
 #define PACKAGE "ncurses"
 #define NCURSES_VERSION "6.6"
 #define NCURSES_PATCHDATE 20251230
-#define SYSTEM_NAME "linux-androideabi29"
+#define SYSTEM_NAME "linux-androideabi"
 #if 0
 #include <stdlib.h>
 #endif
@@ -70,8 +70,8 @@
 #define HAVE_STDINT_H 1
 #define HAVE_UNISTD_H 1
 #define HAVE_DIRENT_H 1
-#define TIC_PATH "tic"
-#define INFOCMP_PATH "infocmp"
+#define TERMINFO_DIRS "/usr/share/terminfo"
+#define TERMINFO "/usr/share/terminfo"
 #define PURE_TERMINFO 1
 #define USE_HOME_TERMINFO 1
 #define USE_ROOT_ENVIRON 1
@@ -145,6 +145,7 @@
 #define HAVE_FCNTL_H 1
 #define HAVE_GETOPT_H 1
 #define HAVE_LIMITS_H 1
+#define HAVE_LOCALE_H 1
 #define HAVE_MALLOC_H 1
 #define HAVE_MATH_H 1
 #define HAVE_POLL_H 1

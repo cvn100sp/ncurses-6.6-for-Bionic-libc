@@ -108,7 +108,7 @@ BEGIN {
 	print  "#define NCURSES_SBOOL char"
 	print  ""
 	print  "#undef  NCURSES_USE_DATABASE"
-	print  "#define NCURSES_USE_DATABASE 0"
+	print  "#define NCURSES_USE_DATABASE 1"
 	print  ""
 	print  "#undef  NCURSES_USE_TERMCAP"
 	print  "#define NCURSES_USE_TERMCAP 0"

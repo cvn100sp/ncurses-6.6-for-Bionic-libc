@@ -52,12 +52,12 @@ exec_prefix	= ${prefix}
 datarootdir	= ${prefix}/share
 
 bindir		= ${exec_prefix}/bin
-ticdir		= ${datarootdir}/terminfo
+ticdir		= /usr/share/terminfo
 includedir	= ${prefix}/include
 includesubdir	= 
 libdir		= ${exec_prefix}/lib
 mandir		= ${datarootdir}/man
-pkgdir		= 
+pkgdir		= /usr/lib/x86_64-linux-gnu/pkgconfig
 
 include_dir	= ${includedir}${includesubdir}
 
@@ -66,7 +66,7 @@ FGREP		= grep -F
 INSTALL		= /usr/bin/install -c
 INSTALL_DATA	= ${INSTALL} -m 644
 
-DIRS_TO_MAKE	= lib objects obj_g
+DIRS_TO_MAKE	= lib obj_s objects obj_g
 
 .PHONY :	all
 .PHONY :	check
@@ -98,8 +98,8 @@ preinstall :
 	@ echo '        lib directory: '$(libdir)
 	@ echo '    include directory: '$(include_dir)
 	@ echo '        man directory: '$(mandir)
-#	@ echo '   terminfo directory: '$(ticdir)
-	@ echo '  using fallback-list: 'xterm-256color vt100 linux ansi screen
+	@ echo '   terminfo directory: '$(ticdir)
+	@ echo '  using fallback-list: 'xterm xterm-256color linux vt100 ansi screen screen-256color tmux tmux-256color dumb
 #	@ echo ' pkg-config directory: '$(pkgdir)
 	@ echo ''
 	@ test "$(include_dir)" = "$(prefix)/include" || \
@@ -236,7 +236,7 @@ uninstall.test ::
 
 install.libs uninstall.libs \
 install.data uninstall.data ::
-#	( cd misc && ${MAKE} ${TOP_MFLAGS} $@ )
+	( cd misc && ${MAKE} ${TOP_MFLAGS} $@ )
 
 .PHONY :	install.man
 .PHONY :	uninstall.man

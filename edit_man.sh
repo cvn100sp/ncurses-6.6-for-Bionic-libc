@@ -10,8 +10,8 @@ NCURSES_MINOR="6"
 NCURSES_PATCH="20251230"
 
 NCURSES_OSPEED="short"
-TERMINFO="${datarootdir}/terminfo"
-TERMINFO_DIRS=""
+TERMINFO="/usr/share/terminfo"
+TERMINFO_DIRS="/usr/share/terminfo"
 
 INSTALL="/usr/bin/install -c"
 INSTALL_DATA="${INSTALL} -m 644"
@@ -62,8 +62,8 @@ case $i in
 	fi
 
 	# replace variables in man page
-	if test ! -f "/home/cv/Downloads/nnn/ncurses-6.6/man_alias.sed" ; then
-cat >>/home/cv/Downloads/nnn/ncurses-6.6/man_alias.sed <<-CF_EOF2
+	if test ! -f "/home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man_alias.sed" ; then
+cat >>/home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man_alias.sed <<-CF_EOF2
 		s,@DATADIR@,$datadir,g
 		s,@TERMINFO@,${TERMINFO:="no default value"},g
 		s,@TERMINFO_DIRS@,${TERMINFO_DIRS:="no default value"},g
@@ -82,7 +82,7 @@ s,@TOE@,toe,g
 s,@TPUT@,tput,g
 s,@TSET@,tset,g
 CF_EOF2
-		echo "...made /home/cv/Downloads/nnn/ncurses-6.6/man_alias.sed"
+		echo "...made /home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man_alias.sed"
 	fi
 
 	aliases=
@@ -96,16 +96,16 @@ CF_EOF2
 	nCurses=ignore.3x
 	cf_part_alias=`echo $cf_full_alias| sed -e 's,^.*/,,'`
 	test "yes" = yes && nCurses=ncurses.3x
-	aliases=`sed -f "$top_srcdir/man/manlinks.sed" "$cf_full_alias" |sed -f "/home/cv/Downloads/nnn/ncurses-6.6/man_alias.sed" | sort -u; test "$cf_part_alias" = "$nCurses" && echo curses`
-	cf_target=`grep "^$cf_source" /home/cv/Downloads/nnn/ncurses-6.6/man/man_db.renames | mawk '{print $2}'`
+	aliases=`sed -f "$top_srcdir/man/manlinks.sed" "$cf_full_alias" |sed -f "/home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man_alias.sed" | sort -u; test "$cf_part_alias" = "$nCurses" && echo curses`
+	cf_target=`grep "^$cf_source" /home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man/man_db.renames | mawk '{print $2}'`
 	if test -z "$cf_target" ; then
 		echo "? missing rename for $cf_source"
 		cf_target="$cf_source"
 	fi
 	cf_target="$cf_subdir${section}/${cf_target}"
 
-	sed	-f "/home/cv/Downloads/nnn/ncurses-6.6/man_alias.sed" \
-		< "$i" | sed -f /home/cv/Downloads/nnn/ncurses-6.6/edit_man.sed >$TMP
+	sed	-f "/home/pp/Downloads/ncurses-6.6-for-Bionic-libc/man_alias.sed" \
+		< "$i" | sed -f /home/pp/Downloads/ncurses-6.6-for-Bionic-libc/edit_man.sed >$TMP
 if test unknown != yes ; then
 	# Remove column modifier 'x' from table descriptions if the
 	# system's tbl(1) doesn't support it.
